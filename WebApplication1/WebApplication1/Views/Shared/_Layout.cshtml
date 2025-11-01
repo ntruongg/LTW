@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <h1 class="bg-success large">Chủ đề</h1>
+                @Html.Action("DSMenu_ChuDe", "BookStore")
+
+                <h1 class="bg-success large">Nhà xuất bản</h1>
+                @Html.Action("DSMenu_NXB", "BookStore")
+            </div>
+
+            <div class="col-md-9">
+                <div>
+                    <img src="~/Content/doremon.jpg" class="w-100" />
+                </div>
+                <div>
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

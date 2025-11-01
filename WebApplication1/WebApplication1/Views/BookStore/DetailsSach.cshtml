@@ -1,0 +1,80 @@
+﻿@model WebApplication1.Models.Sach
+@{
+    ViewBag.Title = "Chi tiết sách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    p {
+        font-size: 30px;
+    }
+    
+
+</style>
+<div class="container mt-4">
+    <div class="card shadow-sm p-3">
+        <div class="row">
+            <div class="col-md-5 text-center">
+                <img src="@Url.Content("~/Content/" + Model.AnhBia)"
+                     alt="@Model.TenSach"
+                     style="width: 100%; max-width: 350px; height: auto; border-radius: 10px;" />
+            </div>
+
+            <div class="col-md-7">
+                <h2 class="mb-3">@Model.TenSach</h2>
+                <hr />
+
+                <p><strong>Mã sách:</strong> @Model.MaSach</p>
+                <p><strong>Giá bán:</strong> @String.Format("{0:N0} ₫", Model.GiaBan)</p>
+                <p><strong>Ngày cập nhật:</strong> @String.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)</p>
+                <p><strong>Số lượng tồn:</strong> @Model.SoLuongTon</p>
+
+                <p><strong>Mã chủ đề:</strong> @Model.MaChuDe</p>
+                <p><strong>Mã NXB:</strong> @Model.MaNXB</p>
+
+                <p><strong>Mô tả:</strong></p>
+                <p>@Model.MoTa</p>
+
+
+                <div class="mt-4">
+                    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary mr-2" })
+                    @Html.ActionLink("Đặt mua", "DatMua", "Sach", new { id = Model.MaSach }, new { @class = "btn btn-success" })
+                </div>
+                <hr class="mt-4 mb-4" />
+                <!-- Sách cùng chủ đề -->
+                <h3 class="mb-3" style="background-color:lightcyan">Các sản phẩm cùng chủ đề</h3>
+                <div class="row">
+                    @foreach (var s in ViewBag.CungChuDe as List<WebApplication1.Models.Sach>)
+                    {
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="card">
+                                <img src="@Url.Content("~/Content/" + s.AnhBia)" class="card-img-top"
+                                     style="height: 200px; object-fit: cover;" alt="@s.TenSach" />
+                                <div class="card-body">
+                                    <h6 class="card-title">@s.TenSach</h6>
+                                    @Html.ActionLink("Xem chi tiết", "Details", new { id = s.MaSach }, new { @class = "btn btn-sm btn-secondary" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <!-- Sách cùng nhà xuất bản -->
+                <h3 class="mb-3" style="background-color: lightcyan">Các sản phẩm cùng nhà xuất bản</h3>
+                <div class="row">
+                    @foreach (var s in ViewBag.CungNXB as List<WebApplication1.Models.Sach>)
+                    {
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="card">
+                                <img src="@Url.Content("~/Content/" + s.AnhBia)" class="card-img-top"
+                                     style="height: 200px; object-fit: cover;" alt="@s.TenSach" />
+                                <div class="card-body">
+                                    <h6 class="card-title">@s.TenSach</h6>
+                                    @Html.ActionLink("Xem chi tiết", "Details", new { id = s.MaSach }, new { @class = "btn btn-sm btn-secondary" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

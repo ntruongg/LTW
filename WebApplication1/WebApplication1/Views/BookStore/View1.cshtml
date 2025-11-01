@@ -1,0 +1,21 @@
+﻿@model List<WebApplication1.Models.Sach>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml"; // hoặc null nếu không dùng layout
+}
+<div class="product-group">
+    <div class="row">
+        @foreach (var s in Model)
+        {
+            <div class="col-lg-4 card mr-2 mt-2 text-center">
+                <div class="card-product">
+                    <img style="width: 300px; height:350px;" class="card-img-top mt-2" src="@Url.Content("~/Content/" + s.AnhBia)" alt="@s.TenSach" />
+                    <div class="card-body">
+                        <h5 style="font-size:30px;" class="card-title">@s.TenSach</h5>
+                            @Html.ActionLink("Chi Tiết", "DetailsSach", new { id = s.MaSach }, new { @class = "btn btn-secondary" })
+                            @Html.ActionLink("Chọn", "DetailsSach", new { id = s.MaSach }, new { @class = "btn btn-secondary" })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
